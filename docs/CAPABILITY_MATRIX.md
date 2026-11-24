@@ -8,7 +8,7 @@
 |---|---|---|---|
 | User-Agent, платформа | Работает | флаг `--fingerprint-platform`, `--fingerprint-brand` | Windows, macOS, Linux; совпадает в воркере и заголовках |
 | Client Hints | Работает | те же флаги, `--fingerprint-platform-version` | Бренд Google Chrome и Edge, архитектура, полная версия. Номер сборки меняется от seed |
-| Браузер | Chrome, Edge, Chromium — все ядра; Opera, Vivaldi — только 144 | `--fingerprint-brand` | В 150 и 148 с Opera и Vivaldi страница видит голый Chromium. Brave, Яндекс Браузер, Opera GX на любом ядре дают в User-Agent вид `brave/brave`, Client Hints без бренда. Список брендов через CDP не меняется (`scripts/phase0/brands.mjs`, `brands2.mjs`) |
+| Браузер | Chrome, Edge, Chromium — все ядра; Opera, Vivaldi — только 144 | `--fingerprint-brand` | В 150 и 148 с Opera и Vivaldi страница видит голый Chromium. Brave, Яндекс Браузер, Opera GX на любом ядре дают в User-Agent вид `brave/brave`, Client Hints без бренда. Список брендов через CDP не меняется |
 | Память на ядре 144 | Всегда 8 ГБ | — | `--fingerprint-memory` там не действует; программа показывает 8 |
 | Версия браузера | Равна версии ядра | — | Задать другую версию нельзя, и не нужно: TLS должен совпадать |
 | ОС macOS | Частично | флаг | Встроенная проверка расхождений не находит. Картинка WebGL и canvas остаются от Windows, проверка их не сравнивает |
