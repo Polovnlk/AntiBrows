@@ -14,7 +14,7 @@ Manage isolated browser profiles on your own computer. Every profile has its own
 | [AntiBrows-folder.zip](https://github.com/Polovnlk/AntiBrows/releases/latest/download/AntiBrows-folder.zip) | No installation: unpack and run `AntiBrows.exe`. Starts fastest, data is kept next to the folder |
 | [AntiBrows-portable.exe](https://github.com/Polovnlk/AntiBrows/releases/latest/download/AntiBrows-portable.exe) | A single file. Unpacks on every start, about 15 seconds |
 
-Windows 10 or 11, 64-bit, about 1.5 GB of disk space. The browser cores (Chromium 150 and 144) are included.
+Windows 10 or 11, 64-bit, about 2 GB of disk space. Browser cores are included: our own core on Chromium 158 (default), Chromium 150 and 144.
 
 The builds are not code-signed, so Windows SmartScreen will show a warning: "More info" → "Run anyway". Checksums are in `SHA256SUMS.txt` of every release.
 
@@ -29,7 +29,8 @@ The builds are not code-signed, so Windows SmartScreen will show a warning: "Mor
 **Fingerprint**
 - Chrome, Edge, Chromium, Opera and Vivaldi; Windows, macOS and Android profiles.
 - User-Agent and Client Hints, CPU, memory, screen, fonts, WebGL vendor and parameters, audio, time zone, language and geolocation by the proxy IP, WebRTC without UDP, WebGPU off, port scan protection.
-- Spoofing is done by the [fingerprint-chromium](https://github.com/adryfish/fingerprint-chromium) core, not by scripts in pages.
+- Canvas and the WebGL image are unique per profile, speech voices follow the profile language.
+- Spoofing is done by the browser core, not by scripts in pages: our own core based on ungoogled-chromium with fixed [fingerprint-chromium](https://github.com/adryfish/fingerprint-chromium) patches.
 - A built-in check shows what matches and what does not for a particular profile.
 
 **Proxies**
@@ -60,7 +61,7 @@ The builds are not code-signed, so Windows SmartScreen will show a warning: "Mor
 
 ## What it does not do
 
-The program does not make a browser invisible. Canvas, WebGL image, media devices and voices are **not** spoofed; the Android profile has visible contradictions. The full list is in the [capability matrix](docs/CAPABILITY_MATRIX.en.md).
+The program does not make a browser invisible. Media devices are **not** spoofed; the Android profile has the graphics card of a Windows computer. Profiles already opened with core 150 stay on it, and there canvas and voices are not spoofed. The full list is in the [capability matrix](docs/CAPABILITY_MATRIX.en.md).
 
 It is made for manual work: no automatic sign-ups, no captcha solving, no public API, no cloud, no teams.
 
@@ -70,7 +71,7 @@ Use it lawfully and follow the rules of the sites you visit.
 
 - Profiles, proxies and passwords stay on your computer. Passwords, proxy data and phone numbers are encrypted with your Windows account key (DPAPI). Logins and emails are stored openly for search.
 - Network requests: the IP check service, IP reputation databases, the proxy providers you connected, the rotation link you set, and GitHub for updates. Reputation checks and updates can be turned off.
-- The browser core comes from a third party and is not signed. Check it with your antivirus.
+- The browser cores are not signed: 158 is built by us from open sources, 150 and 144 come from a third party. Check them with your antivirus.
 
 ## License
 

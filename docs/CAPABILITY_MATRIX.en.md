@@ -2,29 +2,29 @@
 
 Measured on Windows 11 with our own scripts. "Flag" is a browser core switch, "CDP" is a debugging protocol command. The fingerprint is never spoofed by scripts in pages. The only script injected into pages serves saved site passwords: it runs in an isolated world and does not touch the fingerprint.
 
-Cores: 150 (default), 144 (for Opera and Vivaldi). Russian version: [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md).
+Cores: 158 (default; our own build of ungoogled-chromium with fixed fingerprint-chromium patches), 150 (profiles already opened with it stay on it), 144 (for Opera and Vivaldi). Russian version: [CAPABILITY_MATRIX.md](CAPABILITY_MATRIX.md).
 
 | Parameter | Status | Notes |
 |---|---|---|
 | User-Agent, platform | Works | Consistent in pages, workers and headers |
-| Client Hints | Works | Brand, architecture, full version |
-| Browser brand | Chrome, Edge, Chromium on all cores; Opera and Vivaldi on 144 only | Brave and others are not offered: sites would see a contradiction |
+| Client Hints | Works | Brand, architecture, full version; on 158 the version equals the core (Chrome 158.0.8127.36/.37, Edge 158.0.4370.26) |
+| Browser brand | Chrome, Edge, Chromium on all cores; Opera and Vivaldi on 144 only | Brave and others are not offered: sites would see a contradiction. As of 28 November 2026 Edge 158 exists only as a beta |
 | Browser version | Equals the core version | It must match TLS, so it cannot be changed |
-| macOS | Partial | WebGL image and canvas stay those of Windows |
+| macOS | Partial | Rendering of canvas and WebGL comes from Windows |
 | Linux | Weak | WebGL reports Direct3D11 |
-| Android | Weak | UA, headers, screen and touch match; worker platform, GPU and fonts do not |
+| Android | 158: all but the GPU. Other cores: weak | On 158 pages, workers and headers see a phone: User-Agent, platform, Client Hints with model and Android version, no Windows fonts. The GPU is a Windows one: we have no WebGL data of real phones. On older cores the worker platform and fonts do not match either |
 | Screen, DPR | Works, CDP | |
 | Language, time zone | Works | By the proxy IP, consistent in workers |
 | Geolocation | Works, CDP | By the proxy IP |
-| Canvas | **Not spoofed by default** | On 150 spoofing crashes the tab; on 144 it breaks text measurement |
+| Canvas | 158: works, on by default. Other cores: off | On 158 each profile has its own image, the same between launches; toDataURL, getImageData, toBlob and OffscreenCanvas agree; text measurement is correct, no tab crashes. On 150 spoofing crashes the tab; on 144 it breaks text measurement |
 | WebGL vendor, renderer, parameters | Works | Defined by the fingerprint, the GPU cannot be chosen by hand |
-| WebGL image | **Not spoofed** | The same for all profiles |
+| WebGL image | 158: unique per profile | Together with canvas. On other cores the same for all profiles |
 | WebGPU | Turned off | It cannot be spoofed |
 | AudioContext | Weak | Few variants |
-| Fonts | Works | The set matches the OS |
-| CPU, memory | Works | Memory is always 8 GB on core 144 |
-| Media devices | **Not spoofed** | |
-| Speech voices | **Not spoofed** | The list is empty, while in regular Chrome it is not |
+| Fonts | Works | The set matches the OS. On 158 macOS and Linux profiles render emoji, CJK and monospaced text correctly (broken on older cores) |
+| CPU, memory | Works | Memory is always 8 GB on core 144; on 158 it is also sent in the Device-Memory header |
+| Media devices | **Not spoofed** | Without permission a page sees only the device kinds, as in regular Chrome. After permission real device names are visible |
+| Speech voices | 158: by the profile language | Windows voices of the profile language, plus the 19 Google voices for Chrome; Edge "Online (Natural)" voices are not imitated. Other cores: the list is empty |
 | ClientRects | No visible effect | |
 | Battery | Real | |
 | WebRTC | "Without UDP" works, "real" works | A mode with the proxy address does not exist in the core |

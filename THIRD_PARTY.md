@@ -2,6 +2,7 @@
 
 | Компонент | Лицензия | Где взят |
 |---|---|---|
+| Ядро 158.0.8127.36: собрано из ungoogled-chromium 158.0.8127.36 (сборка для Windows 158.0.8127.36-1.1) с патчами fingerprint-chromium 148.0.7778.215, перенесёнными и исправленными, и своими патчами | BSD-3-Clause | https://github.com/ungoogled-software/ungoogled-chromium, https://github.com/ungoogled-software/ungoogled-chromium-windows, https://github.com/adryfish/fingerprint-chromium |
 | fingerprint-chromium 150.0.7871.186 и 144.0.7559.132 (на основе ungoogled-chromium и Chromium) | BSD-3-Clause | https://github.com/adryfish/fingerprint-chromium |
 | Electron | MIT | https://github.com/electron/electron |
 | React, React DOM | MIT | https://react.dev |
