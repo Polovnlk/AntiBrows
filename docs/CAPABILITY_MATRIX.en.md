@@ -25,7 +25,7 @@ Cores: 158 (default; our own build of ungoogled-chromium with fixed fingerprint-
 | CPU, memory | Works | Memory is always 8 GB on core 144; on 158 it is also sent in the Device-Memory header |
 | Media devices | **Not spoofed** | Without permission a page sees only the device kinds, as in regular Chrome. After permission real device names are visible |
 | Speech voices | 158: by the profile language | Windows voices of the profile language, plus the 19 Google voices for Chrome; Edge "Online (Natural)" voices are not imitated. Other cores: the list is empty |
-| ClientRects | No visible effect | |
+| ClientRects | 158: works. Older cores: no visible effect | On 158 element positions shift by a fraction of a thousandth of a pixel, differently for each profile and the same after a restart; width and height do not change |
 | Battery | Real | |
 | WebRTC | 158: the proxy address (default). Other cores: without UDP | On 158 no UDP leaves the computer: sites see a `.local` host candidate and a srflx candidate with the proxy IP, like regular Chrome. "Without UDP" (no candidates at all) and "real" are also available |
 | Port scan protection | Works | The local relay rejects requests to local addresses |
