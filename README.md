@@ -28,7 +28,7 @@ The builds are not code-signed, so Windows SmartScreen will show a warning: "Mor
 
 **Fingerprint**
 - Chrome, Edge, Chromium, Opera and Vivaldi; Windows, macOS and Android profiles.
-- User-Agent and Client Hints, CPU, memory, screen, fonts, WebGL vendor and parameters, audio, time zone, language and geolocation by the proxy IP, WebRTC without UDP, WebGPU off, port scan protection.
+- User-Agent and Client Hints, CPU, memory, screen, fonts, WebGL vendor and parameters, audio, time zone, language and geolocation by the proxy IP, WebRTC with the proxy address (core 158, no UDP leaves the computer), WebGPU with the same graphics card as WebGL (core 158), port scan protection.
 - Canvas and the WebGL image are unique per profile, speech voices follow the profile language.
 - Spoofing is done by the browser core, not by scripts in pages: our own core based on ungoogled-chromium with fixed [fingerprint-chromium](https://github.com/adryfish/fingerprint-chromium) patches.
 - A built-in check shows what matches and what does not for a particular profile.
@@ -39,6 +39,7 @@ The builds are not code-signed, so Windows SmartScreen will show a warning: "Mor
 - IP reputation check: proxycheck.io, ip-api.com, StopForumSpam, DroneBL, SpamCop, blocklist.de, Spamhaus. A bad address is replaced.
 - IPv4-only mode, DNS through the proxy. If the proxy is down, the profile does not go out directly.
 - A warning before anything that uses proxy traffic, with an estimate.
+- Optional IP watching while profiles run: you are told if the address changes or the proxy stops responding. About 0.7 KB per check.
 
 ![Proxies](img/proxies-en.png)
 
@@ -47,6 +48,7 @@ The builds are not code-signed, so Windows SmartScreen will show a warning: "Mor
 - Generates strong passwords on sign-up pages by your rules.
 - Copies accounts as plain text for Excel and Google Sheets, `login:pass` and other formats.
 - Names like `name#1234` with a link are captured when you select them.
+- 2FA codes: the authenticator key is stored encrypted in the account, the program shows the 6-digit code and types it with a hotkey.
 
 **Cookies and warm-up**
 - Cookie import and export (JSON, Netscape).

@@ -19,7 +19,7 @@ Cores: 158 (default; our own build of ungoogled-chromium with fixed fingerprint-
 | Canvas | 158: works, on by default. Other cores: off | On 158 each profile has its own image, the same between launches; toDataURL, getImageData, toBlob and OffscreenCanvas agree; text measurement is correct, no tab crashes. On 150 spoofing crashes the tab; on 144 it breaks text measurement |
 | WebGL vendor, renderer, parameters | Works | Defined by the fingerprint, the GPU cannot be chosen by hand |
 | WebGL image | 158: unique per profile | Together with canvas. On other cores the same for all profiles |
-| WebGPU | Turned off | It cannot be spoofed |
+| WebGPU | 158: on, named after the WebGL graphics card. Other cores: off | On 158 the adapter reports the vendor, architecture and device of the spoofed card; speed and limits are real. Turned-off WebGPU is what sites see in virtual machines. Older cores cannot spoof it, so it is off there while WebGL is spoofed |
 | AudioContext | Weak | Few variants |
 | Fonts | Works | The set matches the OS. On 158 macOS and Linux profiles render emoji, CJK and monospaced text correctly (broken on older cores) |
 | CPU, memory | Works | Memory is always 8 GB on core 144; on 158 it is also sent in the Device-Memory header |
@@ -27,7 +27,7 @@ Cores: 158 (default; our own build of ungoogled-chromium with fixed fingerprint-
 | Speech voices | 158: by the profile language | Windows voices of the profile language, plus the 19 Google voices for Chrome; Edge "Online (Natural)" voices are not imitated. Other cores: the list is empty |
 | ClientRects | No visible effect | |
 | Battery | Real | |
-| WebRTC | "Without UDP" works, "real" works | A mode with the proxy address does not exist in the core |
+| WebRTC | 158: the proxy address (default). Other cores: without UDP | On 158 no UDP leaves the computer: sites see a `.local` host candidate and a srflx candidate with the proxy IP, like regular Chrome. "Without UDP" (no candidates at all) and "real" are also available |
 | Port scan protection | Works | The local relay rejects requests to local addresses |
 | DNS | Through the proxy | No local lookups with a proxy, checked by the core network log |
 | TLS / HTTP2 | Real Chromium | Not checked by external services |
