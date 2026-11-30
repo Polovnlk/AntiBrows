@@ -14,7 +14,7 @@ Manage isolated browser profiles on your own computer. Every profile has its own
 | [AntiBrows-folder.zip](https://github.com/Polovnlk/AntiBrows/releases/latest/download/AntiBrows-folder.zip) | No installation: unpack and run `AntiBrows.exe`. Starts fastest, data is kept next to the folder |
 | [AntiBrows-portable.exe](https://github.com/Polovnlk/AntiBrows/releases/latest/download/AntiBrows-portable.exe) | A single file. Unpacks on every start, about 15 seconds |
 
-Windows 10 or 11, 64-bit, about 2 GB of disk space. Browser cores are included: our own core on Chromium 158 (default), Chromium 150 and 144.
+Windows 10 or 11, 64-bit, about 2 GB of disk space. Browser cores are included: our own core on Chromium 158 (default), Chromium 150 and 144. The Firefox engine (Camoufox, 1.3 GB) is downloaded with a button in the settings.
 
 The builds are not code-signed, so Windows SmartScreen will show a warning: "More info" → "Run anyway". Checksums are in `SHA256SUMS.txt` of every release.
 
@@ -27,15 +27,15 @@ The builds are not code-signed, so Windows SmartScreen will show a warning: "Mor
 - Archive for unused profiles, trash, scheduled backups.
 
 **Fingerprint**
-- Chrome, Edge, Chromium, Opera and Vivaldi; Windows, macOS and Android profiles.
+- Chrome, Edge, Chromium, Opera, Vivaldi and Firefox (Camoufox engine); Windows, macOS and Android profiles.
 - User-Agent and Client Hints, CPU, memory, screen, fonts, WebGL vendor and parameters, audio, time zone, language and geolocation by the proxy IP, WebRTC with the proxy address (core 158, no UDP leaves the computer), WebGPU with the same graphics card as WebGL (core 158), port scan protection.
-- Canvas and the WebGL image are unique per profile, speech voices follow the profile language.
+- Canvas and the WebGL image are unique per profile, speech voices follow the profile language, cameras and microphones are its own (core 158).
 - Spoofing is done by the browser core, not by scripts in pages: our own core based on ungoogled-chromium with fixed [fingerprint-chromium](https://github.com/adryfish/fingerprint-chromium) patches.
 - A built-in check shows what matches and what does not for a particular profile.
 
 **Proxies**
-- HTTP, HTTPS, SOCKS5 with login and password, list import, bulk check, IP rotation by link.
-- Providers: ResiProx, NodeMaven, NaProxy, ThorData, 911Proxy, ASocks, Floppydata. Connect by pasting one line from your dashboard or an API key.
+- HTTP, HTTPS, SOCKS4, SOCKS5 and SSH with login and password, list import, bulk check, IP rotation by link.
+- Providers: ResiProx, NodeMaven, NaProxy, ThorData, 911Proxy, ASocks, Floppydata, Decodo, Oxylabs, IPRoyal, Evomi. Connect by pasting one line from your dashboard or an API key; the "Buy" button opens the provider's site. The link may be a partner link: your price is the same, the author may receive a commission.
 - IP reputation check: proxycheck.io, ip-api.com, StopForumSpam, DroneBL, SpamCop, blocklist.de, Spamhaus. A bad address is replaced.
 - IPv4-only mode, DNS through the proxy. If the proxy is down, the profile does not go out directly.
 - A warning before anything that uses proxy traffic, with an estimate.
@@ -55,24 +55,29 @@ The builds are not code-signed, so Windows SmartScreen will show a warning: "Mor
 - Warm-up visits ordinary sites from a built-in pool of 620 sites in 20 countries. It can bypass the proxy to save traffic.
 
 **Convenience**
-- Window synchronizer, hotkeys, quick temporary profiles, extensions from a folder or `.crx`.
-- Tray menu, start with Windows, light and dark theme, English and Russian interface.
+- Window synchronizer, hotkeys, quick temporary profiles, extensions from a folder, a `.crx` or a Chrome / Edge store link.
+- Tray menu, start with Windows, light and dark theme. Languages: English, Russian, Ukrainian, Chinese, Spanish, Portuguese, Vietnamese, Turkish (the last six are machine translations, not proofread).
 - Updates from GitHub: only changed parts are downloaded, every update is signed (Ed25519) and rolled back on an error. Can be turned off.
+
+**Team and automation**
+- Teamwork through a shared folder: a network folder or a Yandex Disk, Dropbox, Google Drive or OneDrive folder. No server of your own. Profiles in the folder are encrypted with the team passphrase, move together with site logins and are open on one computer at a time.
+- No-code scenarios: open an address, wait, click, type, scroll — on selected profiles, several at once.
+- A local API for your own programs: profiles, start with an address for Playwright and Puppeteer, proxies ([description](docs/API.md)). Off by default, listens only on this computer.
 
 ![Fingerprint](img/fingerprint-en.png)
 
 ## What it does not do
 
-The program does not make a browser invisible. Media devices are **not** spoofed; the Android profile has the graphics card of a Windows computer. Profiles already opened with core 150 stay on it, and there canvas and voices are not spoofed. The full list is in the [capability matrix](docs/CAPABILITY_MATRIX.en.md).
+The program does not make a browser invisible. An Android profile has the GPU of its phone model, but WebGL extensions and the rendered image come from the computer. Profiles already opened with core 150 stay on it, and there canvas and voices are not spoofed. The full list is in the [capability matrix](docs/CAPABILITY_MATRIX.en.md).
 
-It is made for manual work: no automatic sign-ups, no captcha solving, no public API, no cloud, no teams.
+No automatic sign-ups and no captcha solving.
 
 Use it lawfully and follow the rules of the sites you visit.
 
 ## Privacy and security
 
-- Profiles, proxies and passwords stay on your computer. Passwords, proxy data and phone numbers are encrypted with your Windows account key (DPAPI). Logins and emails are stored openly for search.
-- Network requests: the IP check service, IP reputation databases, the proxy providers you connected, the rotation link you set, and GitHub for updates. Reputation checks and updates can be turned off.
+- Profiles, proxies and passwords stay on your computer. Passwords, proxy data and phone numbers are encrypted with your Windows account key (DPAPI). Logins and emails are stored openly for search. If you connect a team shared folder, profiles go there only encrypted with the passphrase.
+- Network requests: the IP check service, IP reputation databases, the proxy providers you connected, the rotation link you set, GitHub for updates and the Firefox engine, and the Chrome store when you add an extension by link. Reputation checks and updates can be turned off.
 - The browser cores are not signed: 158 is built by us from open sources, 150 and 144 come from a third party. Check them with your antivirus.
 
 ## License

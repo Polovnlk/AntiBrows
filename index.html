@@ -134,18 +134,18 @@
         <div class="card">
           <h3>Fingerprint</h3>
           <ul>
-            <li>Chrome, Edge, Chromium, Opera and Vivaldi; Windows, macOS and Android profiles.</li>
+            <li>Chrome, Edge, Chromium, Opera, Vivaldi and Firefox (Camoufox engine); Windows, macOS and Android profiles.</li>
             <li>User-Agent and Client Hints, CPU, memory, screen, fonts, WebGL, audio, time zone, language and geolocation by the proxy IP.</li>
             <li><b>WebRTC with the proxy address</b>: no UDP leaves the computer. WebGPU matches the WebGL graphics card.</li>
-            <li>Unique canvas per profile, speech voices follow the profile language.</li>
+            <li>Unique canvas per profile, speech voices follow the profile language, cameras and microphones are its own.</li>
             <li>A built-in check shows what matches and what does not.</li>
           </ul>
         </div>
         <div class="card">
           <h3>Proxies</h3>
           <ul>
-            <li>HTTP, HTTPS, SOCKS5 with login and password, list import, bulk check, IP rotation by link.</li>
-            <li>Built-in providers: ResiProx, NodeMaven, NaProxy, ThorData, 911Proxy, ASocks, Floppydata, Decodo, Oxylabs, IPRoyal, Evomi. Connect by pasting one line from your dashboard.</li>
+            <li>HTTP, HTTPS, SOCKS4, SOCKS5 and SSH with login and password, list import, bulk check, IP rotation by link.</li>
+            <li>Built-in providers: ResiProx, NodeMaven, NaProxy, ThorData, 911Proxy, ASocks, Floppydata, Decodo, Oxylabs, IPRoyal, Evomi. Connect by pasting one line from your dashboard; the “Buy” button opens the provider's site.</li>
             <li>IP reputation check across seven databases; a bad address is replaced.</li>
             <li>DNS through the proxy. If the proxy is down, the profile does not go out directly.</li>
           </ul>
@@ -170,9 +170,25 @@
         <div class="card">
           <h3>Convenience</h3>
           <ul>
-            <li>Window synchronizer, hotkeys, quick temporary profiles, extensions.</li>
-            <li>Tray menu, start with Windows, light and dark theme.</li>
+            <li>Window synchronizer, hotkeys, quick temporary profiles, extensions from a folder, a <code>.crx</code> or a Chrome / Edge store link.</li>
+            <li>Tray menu, start with Windows, light and dark theme, eight interface languages.</li>
             <li>Signed updates from GitHub: only changed parts are downloaded, rolled back on an error.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Team</h3>
+          <ul>
+            <li>Work together through a shared folder: a network folder, Yandex Disk, Dropbox, Google Drive or OneDrive. No server of your own.</li>
+            <li>Profiles in the folder are encrypted with the team passphrase and move together with site logins.</li>
+            <li>A profile is open on one computer at a time.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Scenarios and API</h3>
+          <ul>
+            <li>No-code scenarios: open an address, wait, click, type, scroll — on selected profiles, several at once.</li>
+            <li>A local API for your own programs: profiles, start with an address for Playwright and Puppeteer, proxies (<a href="https://github.com/Polovnlk/AntiBrows/blob/main/docs/API.md">description</a>).</li>
+            <li>Off by default, listens only on this computer.</li>
           </ul>
         </div>
       </div>
@@ -214,7 +230,7 @@
         <h3>What it does not do</h3>
         <ul>
           <li>It does not make a browser invisible: the <a href="https://github.com/Polovnlk/AntiBrows/blob/main/docs/CAPABILITY_MATRIX.en.md">capability matrix</a> lists what is spoofed and what is not, measured, not guessed.</li>
-          <li>It is made for manual work: no automatic sign-ups and no captcha solving.</li>
+          <li>No automatic sign-ups and no captcha solving.</li>
           <li>Use it lawfully and follow the rules of the sites you visit.</li>
         </ul>
       </div>
@@ -222,7 +238,8 @@
         <h3>Privacy</h3>
         <ul>
           <li>Profiles, proxies and passwords stay on your computer. Passwords and proxy data are encrypted with your Windows account key.</li>
-          <li>No account and no telemetry. Network requests: the IP check service, IP reputation databases, the proxy providers you connect and GitHub for updates. Reputation checks and updates can be turned off.</li>
+          <li>No account and no telemetry. Network requests: the IP check service, IP reputation databases, the proxy providers you connect, GitHub for updates and the Firefox engine, and the Chrome store when you add an extension by link. Reputation checks and updates can be turned off.</li>
+          <li>If you connect a team shared folder, profiles go there only encrypted with the passphrase.</li>
         </ul>
       </div>
     </div>

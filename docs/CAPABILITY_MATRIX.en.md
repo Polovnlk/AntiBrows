@@ -12,7 +12,7 @@ Cores: 158 (default; our own build of ungoogled-chromium with fixed fingerprint-
 | Browser version | Equals the core version | It must match TLS, so it cannot be changed |
 | macOS | Partial | Rendering of canvas and WebGL comes from Windows |
 | Linux | Weak | WebGL reports Direct3D11 |
-| Android | 158: all but the GPU. Other cores: weak | On 158 pages, workers and headers see a phone: User-Agent, platform, Client Hints with model and Android version, no Windows fonts. The GPU is a Windows one: we have no WebGL data of real phones. On older cores the worker platform and fonts do not match either |
+| Android | 158: yes, with the phone's GPU. Other cores: weak | On 158 pages, workers and headers see a phone: User-Agent, platform, Client Hints with model and Android version, no Windows fonts. The GPU is the one of the phone model (Adreno, Mali, Xclipse, in the form Chrome for Android shows them); WebGL extensions and the rendered image still come from the computer. On older cores the worker platform and fonts do not match either |
 | Screen, DPR | Works, CDP | |
 | Language, time zone | Works | By the proxy IP, consistent in workers |
 | Geolocation | Works, CDP | By the proxy IP |
@@ -23,9 +23,12 @@ Cores: 158 (default; our own build of ungoogled-chromium with fixed fingerprint-
 | AudioContext | Weak | Few variants |
 | Fonts | Works | The set matches the OS. On 158 macOS and Linux profiles render emoji, CJK and monospaced text correctly (broken on older cores) |
 | CPU, memory | Works | Memory is always 8 GB on core 144; on 158 it is also sent in the Device-Memory header |
-| Media devices | **Not spoofed** | Without permission a page sees only the device kinds, as in regular Chrome. After permission real device names are visible |
+| Cameras and microphones | 158: own for each profile. Other cores: **not spoofed** | On 158 each profile has its own set (built-in audio, monitor speakers, headset, webcam) with English Windows names. A kind is shown only if this computer has such devices. Without permission a page sees only the kinds, as in regular Chrome. Sound and camera work through your real devices |
 | Speech voices | 158: by the profile language | Windows voices of the profile language, plus the 19 Google voices for Chrome; Edge "Online (Natural)" voices are not imitated. Other cores: the list is empty |
 | ClientRects | 158: works. Older cores: no visible effect | On 158 element positions shift by a fraction of a thousandth of a pixel, differently for each profile and the same after a restart; width and height do not change |
+| Built-in AI (Gemini Nano) | 158, Chrome brand: as in Chrome | `LanguageModel` and `Summarizer` report "downloadable" and start a download like Chrome; there is no model. Other brands as before |
+| Widevine (protected video) | From the installed Chrome | Without Chrome on the computer there is no Widevine. Google's license server answers only Google-signed Chrome, so Fingerprint flags Chrome profiles as "Browser Tampering"; Edge profiles pass. The signature cannot be faked: it is DRM protection |
+| Firefox engine (Camoufox) | Downloaded in the settings | Fingerprint sees Firefox 159 without spoofing or antidetect; BrowserScan 100 %; CreepJS 0 % headless/stealth. The GPU is reported as a Firefox "class" ("…, or similar"). Site passwords, typing, synchronizer, warm-up, scenarios, check and cookies work. A profile opened through the API is not controlled by the program (Firefox allows one controller). Configured speech voices are not shown by Camoufox 159 |
 | Battery | Real | |
 | WebRTC | 158: the proxy address (default). Other cores: without UDP | On 158 no UDP leaves the computer: sites see a `.local` host candidate and a srflx candidate with the proxy IP, like regular Chrome. "Without UDP" (no candidates at all) and "real" are also available |
 | Port scan protection | Works | The local relay rejects requests to local addresses |
