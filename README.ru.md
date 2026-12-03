@@ -18,6 +18,15 @@ Windows 10 или 11, 64 бита, около 2 ГБ на диске. Ядра �
 
 Сборки не подписаны, поэтому Windows SmartScreen покажет предупреждение: «Подробнее» → «Выполнить в любом случае». Контрольные суммы — в `SHA256SUMS.txt` каждого выпуска.
 
+### Linux (пробная версия)
+
+| Файл | Кому |
+|---|---|
+| [AntiBrows-linux-x86_64.AppImage](https://github.com/Polovnlk/AntiBrows/releases/latest/download/AntiBrows-linux-x86_64.AppImage) | Один файл: сделайте его исполняемым (`chmod +x`) и запустите |
+| [AntiBrows-linux-x64.tar.gz](https://github.com/Polovnlk/AntiBrows/releases/latest/download/AntiBrows-linux-x64.tar.gz) | Архив: распакуйте и запустите `antibrows` |
+
+Linux x86-64. Ядро — своё на Chromium 158 для Linux, шрифты с метриками Windows идут в комплекте. Проверено только в WSL (Ubuntu 24.04), на настоящем компьютере с Linux — нет: пишите об ошибках в Issues. Обновляется только со страницы выпуска. Синхронизатора окон нет, в команде cookies между Windows и Linux не переносятся.
+
 ## Что умеет
 
 **Профили**
@@ -35,7 +44,7 @@ Windows 10 или 11, 64 бита, около 2 ГБ на диске. Ядра �
 
 **Прокси**
 - HTTP, HTTPS, SOCKS4, SOCKS5 и SSH с логином и паролем, импорт списком, массовая проверка, смена IP по ссылке.
-- Провайдеры: ResiProx, NodeMaven, NaProxy, ThorData, 911Proxy, ASocks, Floppydata, Decodo, Oxylabs, IPRoyal, Evomi. Подключаются одной строкой из кабинета или ключом, кнопка «Купить» открывает сайт провайдера. Ссылка может быть партнёрской: цена для вас та же, автор программы может получить процент.
+- Провайдеры: ResiProx, NodeMaven, NaProxy, ThorData, 911Proxy, ASocks, Floppydata, Decodo, Oxylabs, IPRoyal, Evomi. Подключаются одной строкой из кабинета или ключом, кнопка «Купить» открывает сайт провайдера. Ссылка может быть партнёрской: цена для вас та же, автор программы может получить процент. ResiProx показывает остаток трафика; IPRoyal — тоже, если добавить его API-токен (по желанию).
 - Проверка чистоты IP: proxycheck.io, ip-api.com, StopForumSpam, DroneBL, SpamCop, blocklist.de, Spamhaus. Плохой адрес заменяется.
 - Режим «только IPv4», DNS через прокси. Если прокси не работает, напрямую профиль не пойдёт.
 - Предупреждение с прогнозом перед всем, что тратит трафик прокси.

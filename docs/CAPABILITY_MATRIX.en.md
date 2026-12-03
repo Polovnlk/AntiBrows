@@ -7,8 +7,8 @@ Cores: 158 (default; our own build of ungoogled-chromium with fixed fingerprint-
 | Parameter | Status | Notes |
 |---|---|---|
 | User-Agent, platform | Works | Consistent in pages, workers and headers |
-| Client Hints | Works | Brand, architecture, full version; on 158 the version equals the core (Chrome 158.0.8127.36/.37, Edge 158.0.4370.26) |
-| Browser brand | Chrome, Edge, Chromium on all cores; Opera and Vivaldi on 144 only | Brave and others are not offered: sites would see a contradiction. As of 28 November 2026 Edge 158 exists only as a beta |
+| Client Hints | Works | Brand, architecture, full version; on 158 the version matches the real stable releases (Chrome 158.0.8127.88, Edge 158.0.4370.45) |
+| Browser brand | Chrome, Edge, Chromium on all cores; Opera and Vivaldi on 144 only | Brave and others are not offered: sites would see a contradiction |
 | Browser version | Equals the core version | It must match TLS, so it cannot be changed |
 | macOS | Partial | Rendering of canvas and WebGL comes from Windows |
 | Linux | Weak | WebGL reports Direct3D11 |

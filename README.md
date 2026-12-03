@@ -18,6 +18,15 @@ Windows 10 or 11, 64-bit, about 2 GB of disk space. Browser cores are included: 
 
 The builds are not code-signed, so Windows SmartScreen will show a warning: "More info" → "Run anyway". Checksums are in `SHA256SUMS.txt` of every release.
 
+### Linux (experimental)
+
+| File | For whom |
+|---|---|
+| [AntiBrows-linux-x86_64.AppImage](https://github.com/Polovnlk/AntiBrows/releases/latest/download/AntiBrows-linux-x86_64.AppImage) | A single file: make it executable (`chmod +x`) and run it |
+| [AntiBrows-linux-x64.tar.gz](https://github.com/Polovnlk/AntiBrows/releases/latest/download/AntiBrows-linux-x64.tar.gz) | An archive: unpack it and run `antibrows` |
+
+Linux x86-64. The core is our own Chromium 158 build for Linux; fonts with Windows metrics are included. Tested only in WSL (Ubuntu 24.04), not on a real Linux computer: please report problems in Issues. Updates come only from the release page. There is no window synchronizer, and team cookies do not move between Windows and Linux.
+
 ## Features
 
 **Profiles**
@@ -35,7 +44,7 @@ The builds are not code-signed, so Windows SmartScreen will show a warning: "Mor
 
 **Proxies**
 - HTTP, HTTPS, SOCKS4, SOCKS5 and SSH with login and password, list import, bulk check, IP rotation by link.
-- Providers: ResiProx, NodeMaven, NaProxy, ThorData, 911Proxy, ASocks, Floppydata, Decodo, Oxylabs, IPRoyal, Evomi. Connect by pasting one line from your dashboard or an API key; the "Buy" button opens the provider's site. The link may be a partner link: your price is the same, the author may receive a commission.
+- Providers: ResiProx, NodeMaven, NaProxy, ThorData, 911Proxy, ASocks, Floppydata, Decodo, Oxylabs, IPRoyal, Evomi. Connect by pasting one line from your dashboard or an API key; the "Buy" button opens the provider's site. The link may be a partner link: your price is the same, the author may receive a commission. ResiProx shows the traffic left; IPRoyal does too if you add its API token (optional).
 - IP reputation check: proxycheck.io, ip-api.com, StopForumSpam, DroneBL, SpamCop, blocklist.de, Spamhaus. A bad address is replaced.
 - IPv4-only mode, DNS through the proxy. If the proxy is down, the profile does not go out directly.
 - A warning before anything that uses proxy traffic, with an estimate.
