@@ -11,12 +11,14 @@
 | Файл | Кому |
 |---|---|
 | [AntiBrows-setup.exe](https://github.com/Polovnlk/AntiBrows/releases/latest/download/AntiBrows-setup.exe) | Обычная установка |
-| [AntiBrows-folder.zip](https://github.com/Polovnlk/AntiBrows/releases/latest/download/AntiBrows-folder.zip) | Без установки: распакуйте и запустите `AntiBrows.exe`. Открывается быстрее всего, данные лежат рядом с папкой |
+| [AntiBrows-folder.zip](https://github.com/Polovnlk/AntiBrows/releases/latest/download/AntiBrows-folder.zip) | Без установки: распакуйте и запустите `AntiBrows.exe`. Открывается быстрее всего, данные лежат внутри папки, в `AntiBrows-data`: программу с данными можно перенести одной папкой |
 | [AntiBrows-portable.exe](https://github.com/Polovnlk/AntiBrows/releases/latest/download/AntiBrows-portable.exe) | Один файл. Каждый запуск распаковывается около 15 секунд |
 
 Windows 10 или 11, 64 бита, около 2 ГБ на диске. Ядра браузера в комплекте: своё ядро на Chromium 158 (основное), Chromium 150 и 144. Движок Firefox (Camoufox, 1,3 ГБ) скачивается кнопкой в настройках.
 
 Сборки не подписаны, поэтому Windows SmartScreen покажет предупреждение: «Подробнее» → «Выполнить в любом случае». Контрольные суммы — в `SHA256SUMS.txt` каждого выпуска.
+
+**Обновление версии-папки.** Программа обновляется сама и данные не трогает. Если обновляете вручную, распакуйте новую версию поверх старой папки с заменой файлов. Папку целиком не удаляйте: в ней лежат ваши данные (`AntiBrows-data`). Прежние версии хранили данные рядом с папкой: если они там, программа берёт их оттуда.
 
 ### Linux (пробная версия)
 

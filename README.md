@@ -11,12 +11,14 @@ Manage isolated browser profiles on your own computer. Every profile has its own
 | File | For whom |
 |---|---|
 | [AntiBrows-setup.exe](https://github.com/Polovnlk/AntiBrows/releases/latest/download/AntiBrows-setup.exe) | Regular installation |
-| [AntiBrows-folder.zip](https://github.com/Polovnlk/AntiBrows/releases/latest/download/AntiBrows-folder.zip) | No installation: unpack and run `AntiBrows.exe`. Starts fastest, data is kept next to the folder |
+| [AntiBrows-folder.zip](https://github.com/Polovnlk/AntiBrows/releases/latest/download/AntiBrows-folder.zip) | No installation: unpack and run `AntiBrows.exe`. Starts fastest; data is kept inside the folder, in `AntiBrows-data`, so the program and its data move as one folder |
 | [AntiBrows-portable.exe](https://github.com/Polovnlk/AntiBrows/releases/latest/download/AntiBrows-portable.exe) | A single file. Unpacks on every start, about 15 seconds |
 
 Windows 10 or 11, 64-bit, about 2 GB of disk space. Browser cores are included: our own core on Chromium 158 (default), Chromium 150 and 144. The Firefox engine (Camoufox, 1.3 GB) is downloaded with a button in the settings.
 
 The builds are not code-signed, so Windows SmartScreen will show a warning: "More info" → "Run anyway". Checksums are in `SHA256SUMS.txt` of every release.
+
+**Updating the folder version.** The program updates itself and does not touch your data. If you update by hand, unpack the new version over the old folder, replacing files. Do not delete the whole folder: your data (`AntiBrows-data`) is inside it. Earlier versions kept the data next to the folder: if it is there, the program uses it from there.
 
 ### Linux (experimental)
 
