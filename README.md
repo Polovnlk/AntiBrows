@@ -46,6 +46,7 @@ Linux x86-64. The core is our own Chromium 158 build for Linux; fonts with Windo
 
 **Proxies**
 - HTTP, HTTPS, SOCKS4, SOCKS5 and SSH with login and password, list import, bulk check, IP rotation by link.
+- A proxy line in any common form (`host:port:login:password`, `login:password@host:port`, `host:port@login:password`) is split into fields by itself; your own proxy can be added right in the profile window. A wrongly chosen type (SOCKS4 instead of SOCKS5 and so on) is detected by asking the server, and corrected.
 - Providers: ResiProx, NodeMaven, NaProxy, ThorData, 911Proxy, ASocks, Floppydata, Decodo, Oxylabs, IPRoyal, Evomi. Connect by pasting one line from your dashboard or an API key; the "Buy" button opens the provider's site. The link may be a partner link: your price is the same, the author may receive a commission. ResiProx shows the traffic left; IPRoyal does too if you add its API token (optional).
 - IP reputation check: proxycheck.io, ip-api.com, StopForumSpam, DroneBL, SpamCop, blocklist.de, Spamhaus. A bad address is replaced.
 - IPv4-only mode, DNS through the proxy. If the proxy is down, the profile does not go out directly.

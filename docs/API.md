@@ -16,7 +16,7 @@
 | `POST /profiles/<id>/start` `{"hidden": false}` | Запустить. Ответ: `wsEndpoint`, `debugPort`, `engine` (`chromium` или `firefox`), `ip` |
 | `POST /profiles/<id>/stop` | Закрыть |
 | `GET /running` | Запущенные профили и их порты отладки |
-| `GET /proxies` · `POST /proxies {"line","type"}` | Список прокси, добавить строкой `host:port:логин:пароль` |
+| `GET /proxies` · `POST /proxies {"line","type"}` | Список прокси, добавить строкой: `host:port:логин:пароль`, `логин:пароль@host:port`, `host:port@логин:пароль`, `тип://логин:пароль@host:port` |
 
 К `wsEndpoint` подключаются Playwright (`chromium.connectOverCDP`), Puppeteer (`puppeteer.connect({ browserWSEndpoint })`) и Selenium через CDP. У профилей Firefox `wsEndpoint` — адрес WebDriver BiDi. Подмена отпечатка, прокси и всё остальное уже настроены программой: ничего менять не нужно.
 
@@ -44,7 +44,7 @@ Base address: `http://127.0.0.1:<port>/api/v1`, default port 36912. Responses ar
 | `POST /profiles/<id>/start` `{"hidden": false}` | Start it. Returns `wsEndpoint`, `debugPort`, `engine` (`chromium` or `firefox`), `ip` |
 | `POST /profiles/<id>/stop` | Close it |
 | `GET /running` | Running profiles and their debugging ports |
-| `GET /proxies` · `POST /proxies {"line","type"}` | List proxies, add one as `host:port:login:password` |
+| `GET /proxies` · `POST /proxies {"line","type"}` | List proxies, add one as a line: `host:port:login:password`, `login:password@host:port`, `host:port@login:password`, `type://login:password@host:port` |
 
 Playwright (`chromium.connectOverCDP`), Puppeteer (`puppeteer.connect({ browserWSEndpoint })`) and Selenium over CDP connect to `wsEndpoint`. For Firefox profiles `wsEndpoint` is a WebDriver BiDi address. The fingerprint, the proxy and everything else are already set up by the program.
 
