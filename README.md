@@ -67,7 +67,7 @@ Linux x86-64. The core is our own Chromium 158 build for Linux; fonts with Windo
 - Warm-up visits ordinary sites from a built-in pool of 620 sites in 20 countries. It can bypass the proxy to save traffic.
 
 **Convenience**
-- Window synchronizer, hotkeys, quick temporary profiles, extensions from a folder, a `.crx` or a Chrome / Edge store link.
+- Window synchronizer, hotkeys, quick temporary profiles, extensions from a folder, a `.crx` or a Chrome / Edge store link. Inside a Chrome profile the Chrome Web Store button installs the extension straight into that profile (the store labels it "Install Chrome").
 - Tray menu, start with Windows, light and dark theme. Languages: English, Russian, Ukrainian, Chinese, Spanish, Portuguese, Vietnamese, Turkish (the last six are machine translations, not proofread).
 - Updates from GitHub: only changed parts are downloaded, every update is signed (Ed25519) and rolled back on an error. Can be turned off.
 
